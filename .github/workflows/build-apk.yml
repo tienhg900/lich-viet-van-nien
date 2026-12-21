@@ -12,12 +12,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Giải nén mã nguồn
+      - name: Giải nén & sửa xung đột Kotlin
         run: |
           mkdir -p src_app
           unzip -o lich-viet-android-apk.zip -d src_app
+          cat << 'EOF' >> src_app/app/build.gradle
 
-          
+          configurations.configureEach {
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+          }
+          EOF
 
       - name: Cài JDK 17
         uses: actions/setup-java@v4

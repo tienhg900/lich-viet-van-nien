@@ -16,11 +16,7 @@ jobs:
         run: |
           mkdir -p src_app
           unzip -o lich-viet-android-apk.zip -d src_app
-                - name: Giải nén mã nguồn
-        run: |
-          mkdir -p src_app
-          unzip -o lich-viet-android-apk.zip -d src_app
-          sed -i "s/dependencies {/dependencies {\n    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')/" src_app/app/build.gradle
+
           
 
       - name: Cài JDK 17
